@@ -13,7 +13,7 @@ export default function HomePage() {
       <Hero
         title="Pinterest"
         highlight="Downloader"
-        subtitle="Save any Pinterest pin — images, videos, GIFs and idea pins — in full HD. No login. No watermark. No limits."
+        subtitle="Paste a Pinterest pin link and download its video, image or GIF in seconds. PinGrab saves Pinterest videos as MP4 with sound and images at the largest size Pinterest has. Free, no login, no watermark, on iPhone, Android and desktop."
       />
 
       <section className="max-w-6xl mx-auto px-4 py-14 md:py-20">
@@ -60,8 +60,7 @@ export default function HomePage() {
         </p>
         <p>
           Unlike screen-recording or screenshotting a pin, PinGrab saves the real source file. That means
-          crisp typography on infographic images, smooth 30 fps playback on video pins, and perfectly looping
-          animations on GIFs. It is the same file Pinterest serves to its own mobile app — just delivered to
+          sharp text on infographic images, full-frame-rate video and smoothly looping GIFs. It is the same file Pinterest serves to its own mobile app — just delivered to
           your device instead of their player.
         </p>
 
@@ -75,7 +74,6 @@ export default function HomePage() {
         <ul>
           <li><strong>Always original resolution:</strong> we request Pinterest's highest-available tier (orig &gt; 736x &gt; 564x) before falling back.</li>
           <li><strong>Streaming downloads:</strong> large video files begin saving the moment bytes arrive — no multi-minute "processing" wait.</li>
-          <li><strong>Edge-deployed:</strong> the site is served from a global CDN so latency is low wherever you are.</li>
           <li><strong>Zero account friction:</strong> no sign-up, no captcha on normal use, no mailing list.</li>
         </ul>
 
@@ -87,20 +85,43 @@ export default function HomePage() {
           fits anywhere a Pinterest pin is valuable but a web page is not enough.
         </p>
 
-        <h2>Works on every device</h2>
+        <h2>What you can download from Pinterest</h2>
+        <table className="w-full text-sm my-4 border-collapse">
+          <thead>
+            <tr className="text-left border-b">
+              <th className="py-2 pr-4">Pin type</th>
+              <th className="py-2 pr-4">File you get</th>
+              <th className="py-2">Typical quality</th>
+            </tr>
+          </thead>
+          <tbody className="text-slate-600">
+            <tr className="border-b"><td className="py-2 pr-4">Video pin</td><td className="py-2 pr-4">MP4 with sound (if the pin has audio)</td><td className="py-2">720p</td></tr>
+            <tr className="border-b"><td className="py-2 pr-4">Image pin</td><td className="py-2 pr-4">JPG, PNG or WebP</td><td className="py-2">Original upload size</td></tr>
+            <tr className="border-b"><td className="py-2 pr-4">GIF pin</td><td className="py-2 pr-4">GIF, or a looping MP4 if Pinterest converted it</td><td className="py-2">As uploaded</td></tr>
+            <tr><td className="py-2 pr-4">Idea pin</td><td className="py-2 pr-4">One file per page (video or image)</td><td className="py-2">720p video, original images</td></tr>
+          </tbody>
+        </table>
         <p>
-          PinGrab is a web app — there is nothing to install unless you want the Chrome Extension for
-          one-click saves. iPhone, iPad, Android, Mac and Windows all work identically. On iOS, tap the image
-          or video after downloading and choose "Save to Photos" to move it into your camera roll.
+          Not supported: private or secret boards, deleted pins, and whole boards or profiles at once.
         </p>
+
+        <h2>How to download Pinterest videos on your phone or computer</h2>
+        <ul>
+          <li><strong>iPhone and iPad:</strong> copy the pin link, paste it here in Safari, tap Download. The file goes to the Files app; tap Share, then Save Video. <a href="/how-to-download-pinterest-videos-on-iphone">Full iPhone guide</a>.</li>
+          <li><strong>Android:</strong> copy the pin link, paste it here in Chrome, tap the MP4 button. It saves to Downloads and shows in Google Photos. <a href="/how-to-download-pinterest-videos-on-android">Full Android guide</a>.</li>
+          <li><strong>Windows and Mac:</strong> copy the link from the address bar, paste it here, click Download. <a href="/how-to-download-pinterest-videos-on-pc">Full PC and Mac guide</a>, or install the <a href="/chrome-extension">browser extension</a>.</li>
+        </ul>
       </Prose>
 
       <FAQ
         items={[
-          { q: 'Is PinGrab completely free?', a: 'Yes. Every download is free with no quota or registration. Our only revenue comes from unobtrusive display ads on some pages.' },
+          { q: 'Is PinGrab completely free?', a: 'Yes. Every download is free, with no sign-up and no daily limit.' },
           { q: 'What Pinterest URLs does it accept?', a: 'Any pin URL from pinterest.com, country domains like pinterest.co.uk or in.pinterest.com, and short pin.it share links.' },
-          { q: 'Why does a pin show multiple download options?', a: 'Pinterest stores pins at several resolutions. We expose each tier so you can pick the exact size you need.' },
-          { q: 'Does Pinterest notify the creator when I download?', a: 'No. Downloads happen on our servers, so the creator receives no notification or view event.' },
+          { q: 'How do I download a video from Pinterest?', a: 'Open the pin, tap Share and choose Copy link, paste the link into PinGrab and tap Download, then tap the MP4 button. It works in any browser on iPhone, Android and desktop.' },
+          { q: 'Why does my downloaded Pinterest video have no sound?', a: 'If the pin plays silently in a web browser, the source file has no audio. Some pins use music that Pinterest only plays inside its app, and that audio is not part of the file.' },
+          { q: 'Can I download a whole Pinterest board?', a: 'No. PinGrab saves one pin at a time. Idea pins with several pages show every page at once.' },
+          { q: 'Does Pinterest notify the creator when I download?', a: 'No. PinGrab fetches the file from Pinterest itself, so the creator gets no notification.' },
+          { q: 'Is it legal to download from Pinterest?', a: 'Saving a public pin for personal reference is generally low risk, but the creator keeps the copyright. Reposting or commercial use needs their permission. See our guide on downloading from Pinterest legally.' },
           { q: 'Can I download private or secret boards?', a: 'No. PinGrab only works with pins that are publicly viewable without logging in.' }
         ]}
       />

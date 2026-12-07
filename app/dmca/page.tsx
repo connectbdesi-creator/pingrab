@@ -4,15 +4,9 @@ import Prose from '@/components/Prose';
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 
 export const metadata: Metadata = {
-  title: 'DMCA Notice & Takedown — PinGrab',
+  title: 'DMCA Notice & Takedown',
   description: 'How to file a DMCA notice with PinGrab. Required information, counter-notices, and 48-hour response window.',
-  alternates: {
-    canonical: 'https://pingrab.click/dmca',
-    languages: {
-      'x-default': 'https://pingrab.click/dmca',
-      en: 'https://pingrab.click/dmca'
-    }
-  },
+  alternates: { canonical: 'https://pingrab.click/dmca' },
   openGraph: {
     title: 'DMCA — PinGrab',
     url: 'https://pingrab.click/dmca',
@@ -45,7 +39,7 @@ export default function DmcaPage() {
 
         <h2>Filing a notice</h2>
         <p>
-          Email <a href="mailto:dmca@pingrab.click">dmca@pingrab.click</a> with the following information:
+          Email <a href="mailto:hello@pingrab.click">hello@pingrab.click</a> with the following information:
         </p>
         <ol>
           <li>Your full legal name, postal address, telephone number, and email.</li>
@@ -59,7 +53,7 @@ export default function DmcaPage() {
         <h2>Counter-notices</h2>
         <p>
           If content attributed to you was blocked in error, you may file a counter-notice to{' '}
-          <a href="mailto:dmca@pingrab.click">dmca@pingrab.click</a> containing your contact information, the URL
+          <a href="mailto:hello@pingrab.click">hello@pingrab.click</a> containing your contact information, the URL
           in question, and a statement under penalty of perjury that the material was removed as a result of
           mistake or misidentification.
         </p>

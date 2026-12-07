@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { track } from '@/lib/analytics';
 import {
   Download,
   Link as LinkIcon,
@@ -63,11 +64,20 @@ export default function Downloader({ mode = 'all' }: { mode?: DownloaderMode }) 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to fetch');
       setResult(data);
+      const media: MediaItem[] = data.media || [];
+      track('pin_fetch_success', {
+        mode,
+        media_count: media.length,
+        has_video: media.some((m) => m.type === 'video'),
+        has_image: media.some((m) => m.type === 'image'),
+        has_gif: media.some((m) => m.type === 'gif')
+      });
       requestAnimationFrame(() =>
         resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       );
     } catch (err: any) {
       setError(err.message);
+      track('pin_fetch_error', { mode, error: String(err?.message || 'unknown').slice(0, 100) });
     } finally {
       setLoading(false);
     }
@@ -104,11 +114,21 @@ export default function Downloader({ mode = 'all' }: { mode?: DownloaderMode }) 
     return `/api/download?url=${encodeURIComponent(m.url)}&filename=${encodeURIComponent(name)}`;
   }
 
+  // Pinterest often stores GIFs as silent MP4 loops, so the GIF tool falls
+  // back to showing videos when a pin has no real .gif file.
   const filtered = result
     ? mode === 'all'
       ? result.media
-      : result.media.filter((m) => m.type === mode)
+      : result.media.filter((m) => m.type === mode).length > 0
+      ? result.media.filter((m) => m.type === mode)
+      : mode === 'gif'
+      ? result.media.filter((m) => m.type === 'video')
+      : []
     : [];
+
+  function onDownloadClick(m: MediaItem) {
+    track('pin_download', { mode, media_type: m.type, quality: m.quality || '' });
+  }
 
   const hasVideos = filtered.some((m) => m.type === 'video');
   const hasImages = filtered.some((m) => m.type === 'image');
@@ -199,6 +219,7 @@ export default function Downloader({ mode = 'all' }: { mode?: DownloaderMode }) 
                     </span>
                     <a
                       href={downloadHref(v)}
+                      onClick={() => onDownloadClick(v)}
                       className="px-3 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-medium flex items-center gap-1"
                     >
                       <Download size={14} /> MP4
@@ -215,7 +236,7 @@ export default function Downloader({ mode = 'all' }: { mode?: DownloaderMode }) 
               title="Images"
               icon={<ImageIcon size={18} />}
               items={filtered.filter((m) => m.type === 'image')}
-              render={(m, i) => <ImageCard key={i} m={m} href={downloadHref(m)} />}
+              render={(m, i) => <ImageCard key={i} m={m} href={downloadHref(m)} onClick={() => onDownloadClick(m)} />}
               cols="grid-cols-2 md:grid-cols-3"
             />
           )}
@@ -225,7 +246,7 @@ export default function Downloader({ mode = 'all' }: { mode?: DownloaderMode }) 
               title="GIFs"
               icon={<Film size={18} />}
               items={filtered.filter((m) => m.type === 'gif')}
-              render={(m, i) => <ImageCard key={i} m={m} href={downloadHref(m)} label="GIF" />}
+              render={(m, i) => <ImageCard key={i} m={m} href={downloadHref(m)} label="GIF" onClick={() => onDownloadClick(m)} />}
               cols="grid-cols-2 md:grid-cols-3"
             />
           )}
@@ -258,7 +279,7 @@ function MediaGrid({
   );
 }
 
-function ImageCard({ m, href, label }: { m: MediaItem; href: string; label?: string }) {
+function ImageCard({ m, href, label, onClick }: { m: MediaItem; href: string; label?: string; onClick?: () => void }) {
   return (
     <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 group">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -274,6 +295,7 @@ function ImageCard({ m, href, label }: { m: MediaItem; href: string; label?: str
         </span>
         <a
           href={href}
+          onClick={onClick}
           className="px-2.5 py-1 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-medium flex items-center gap-1"
         >
           <Download size={12} /> {label || (m.type === 'gif' ? 'GIF' : 'JPG')}
