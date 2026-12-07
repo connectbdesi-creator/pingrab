@@ -1,9 +1,9 @@
 import { Zap, Shield, Award, Smartphone, Infinity as InfinityIcon, HeartHandshake } from 'lucide-react';
 
 const defaultFeatures = [
-  { icon: Zap, title: 'Lightning fast', text: 'Optimized servers deliver downloads in seconds.' },
+  { icon: Zap, title: 'Fast', text: 'Paste a link and see every file in the pin within seconds.' },
   { icon: Shield, title: 'Safe & private', text: 'We never store your links or downloaded media.' },
-  { icon: Award, title: 'Highest quality', text: 'Original HD resolution — never compressed.' },
+  { icon: Award, title: 'Largest size available', text: 'The biggest file Pinterest has, with no re-compression.' },
   { icon: Smartphone, title: 'Works everywhere', text: 'iPhone, Android, Mac, Windows — any browser.' },
   { icon: InfinityIcon, title: 'Unlimited', text: 'Download as many pins as you want. No caps.' },
   { icon: HeartHandshake, title: 'Always free', text: 'No hidden fees. No subscriptions. No ads.' }

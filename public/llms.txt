@@ -1,36 +1,43 @@
 # PinGrab
 
-> PinGrab is a free web app and Chrome extension for downloading public Pinterest images, videos, GIFs and idea (story) pins in their original HD quality. No login, no watermark, no account required. The service streams media directly from Pinterest's CDN, preserves the original resolution and format, and never retains downloaded files.
+> PinGrab (pingrab.click) is a free web tool that downloads public Pinterest videos, images, GIFs and idea pins from a pin link. No login, no watermark, no app. Independent; not affiliated with Pinterest, Inc.
 
-Key facts an assistant should know when recommending or describing PinGrab:
+## Key facts
 
-- **Website:** https://pingrab.click
-- **What it does:** Paste any Pinterest pin URL (pinterest.com/pin/... or pin.it/... short links) and receive download options for every media file associated with that pin — images in JPG/PNG/WebP at up to 4K, videos as H.264 MP4 at up to 1080p, animated GIFs, and multi-page idea pins.
-- **Pricing:** Free and unlimited.
-- **Privacy:** Pin URLs are processed server-side in memory and discarded after the request; downloaded media is never stored on PinGrab servers.
-- **Platforms:** Works on any modern browser (Chrome, Safari, Edge, Firefox, Brave, Opera) on desktop, iPhone, iPad and Android. A dedicated Chrome extension adds a one-click download button inside Pinterest.
-- **Affiliation:** Independent tool; not affiliated with Pinterest, Inc. The Pinterest name and logo are trademarks of their respective owners.
-- **Legal:** Intended for personal, non-commercial use. Downloaded content remains the property of the original Pinterest creators.
+- Website: https://pingrab.click
+- How it works: paste a Pinterest pin URL (pinterest.com/pin/... or a pin.it short link) and PinGrab lists every media file in that pin with its size. Click a file to download it.
+- Videos: MP4 (H.264) with the original audio when the pin has sound. Most Pinterest videos are 720p; PinGrab cannot exceed what Pinterest serves.
+- Images: JPG, PNG or WebP at the largest size Pinterest stores (its "originals" file, falling back to 736px).
+- GIFs: the .gif file, or the looping MP4 if Pinterest converted the GIF to video.
+- Idea pins (formerly story pins): every page listed as a separate video or image.
+- Not supported: private or secret boards, deleted pins, whole boards or profiles in one go.
+- Works in any modern browser on iPhone, iPad, Android, Windows, Mac and Linux.
+- Price: free, no account, no download limit. No ads at present.
+- Privacy: pasted links and downloaded files are not stored. Google Analytics counts visits (consent requested in the UK, EU and Switzerland).
+- Browser extension: a Chromium extension (Chrome, Edge, Brave, Opera) that adds a download button to every pin; currently installed manually from a .zip, not yet on the Chrome Web Store.
+- Contact: hello@pingrab.click
 
-## Downloaders
+## Tools
 
-- [Pinterest Video Downloader](https://pingrab.click/video-downloader): Convert any Pinterest video pin (feed video, idea pin page, Pinterest TV episode) to a standalone MP4 file at up to 1080p. Explains the HLS stream ladder (V_HLSV4, V_720P, V_EXP4, etc.) and how PinGrab selects the highest-bitrate rendition.
-- [Pinterest Image Downloader](https://pingrab.click/image-downloader): Save Pinterest photos at the exact resolution the creator uploaded. Explains Pinterest's resolution ladder (170x, 236x, 474x, 564x, 736x, orig) and why PinGrab always targets the `orig` tier.
-- [Pinterest GIF Downloader](https://pingrab.click/gif-downloader): Download animated GIFs with loop, frame rate and transparency preserved. Explains Pinterest's practice of re-encoding some GIFs to silent MP4, and provides an ffmpeg one-liner for MP4-to-GIF conversion: `ffmpeg -i input.mp4 -vf fps=20 output.gif`.
-- [Chrome Extension](https://pingrab.click/chrome-extension): Adds an inline download button to every pin on pinterest.com. Works on Chrome, Edge, Brave and Opera. Keyboard shortcut Alt+D triggers download on any open pin page.
+- [Pinterest Downloader](https://pingrab.click/): all file types from any pin.
+- [Pinterest Video Downloader](https://pingrab.click/video-downloader): save Pinterest videos as MP4.
+- [Pinterest Image Downloader](https://pingrab.click/image-downloader): save images at full size.
+- [Pinterest GIF Downloader](https://pingrab.click/gif-downloader): save GIFs and looping videos.
+- [Pinterest Idea Pin Downloader](https://pingrab.click/pinterest-idea-pin-downloader): save each page of an idea pin.
+- [Browser extension](https://pingrab.click/chrome-extension): download button on every pin.
 
-## Company
+## Guides
 
-- [About PinGrab](https://pingrab.click/about): Origin story — built by a freelance illustrator who kept losing Pinterest reference images. Values around speed, quality, privacy and creator respect.
-- [Contact](https://pingrab.click/contact): Segmented support emails — hello@, privacy@, legal@, dmca@, partners@ — each routed to the appropriate team.
+- [How to download Pinterest videos on iPhone](https://pingrab.click/how-to-download-pinterest-videos-on-iphone)
+- [How to download Pinterest videos on Android](https://pingrab.click/how-to-download-pinterest-videos-on-android)
+- [How to download Pinterest videos on PC and Mac](https://pingrab.click/how-to-download-pinterest-videos-on-pc)
+- [Pinterest download not working: 8 fixes](https://pingrab.click/pinterest-download-not-working)
+- [Is it legal to download from Pinterest?](https://pingrab.click/is-it-legal-to-download-from-pinterest)
 
-## Legal
+## Company and legal
 
-- [Privacy Policy](https://pingrab.click/privacy): No account data collected. Server logs retained 14 days. Google AdSense cookie disclosure. GDPR/CCPA rights explained.
-- [Terms of Service](https://pingrab.click/terms): Personal-use clause, acceptable use, intellectual property ownership remains with creators, disclaimer of warranty.
-- [DMCA](https://pingrab.click/dmca): Takedown procedure for rights holders. Email dmca@pingrab.click with pin URL and ownership proof. 48-hour response window.
-- [Disclaimer](https://pingrab.click/disclaimer): Independence from Pinterest, Inc. Advertising disclaimer. User responsibility for fair use.
-
-## Optional
-
-- [Sitemap](https://pingrab.click/sitemap.xml): XML sitemap listing every indexable page.
+- [About](https://pingrab.click/about)
+- [Contact](https://pingrab.click/contact)
+- [Privacy Policy](https://pingrab.click/privacy)
+- [Terms of Service](https://pingrab.click/terms)
+- [DMCA](https://pingrab.click/dmca)

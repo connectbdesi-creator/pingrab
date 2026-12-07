@@ -7,28 +7,10 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 import { Image as ImageIcon, Maximize, FileImage, Palette } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Pinterest Image Downloader — Free Online, Save HD Photos No Watermark',
+  title: 'Pinterest Image Downloader: Full-Size Photos, Free',
   description:
     'Free Pinterest image downloader online. Save any Pinterest photo in original HD resolution as JPG, PNG or WebP — no cropping, no compression, no watermark, no login required.',
-  keywords: [
-    'pinterest image download',
-    'pinterest image downloader',
-    'pinterest image downloader free',
-    'pinterest image downloader online',
-    'pinterest image downloader no watermark',
-    'download pinterest image',
-    'pinterest photo download',
-    'save pinterest picture',
-    'pinterest hd image saver',
-    'pinterest image saver'
-  ],
-  alternates: {
-    canonical: 'https://pingrab.click/image-downloader',
-    languages: {
-      'x-default': 'https://pingrab.click/image-downloader',
-      en: 'https://pingrab.click/image-downloader'
-    }
-  },
+  alternates: { canonical: 'https://pingrab.click/image-downloader' },
   openGraph: {
     title: 'Pinterest Image Downloader — Free Online HD No Watermark',
     description:
@@ -56,7 +38,7 @@ export default function ImageDownloader() {
       <Hero
         title="Pinterest Image"
         highlight="Download"
-        subtitle="Save Pinterest photos at the exact resolution the creator uploaded. Zero compression, zero cropping, zero watermarks."
+        subtitle="To download a Pinterest image in full size, copy the pin link from the Share menu, paste it above and tap Download. PinGrab fetches the largest version Pinterest has (its originals file) as JPG, PNG or WebP, with no watermark and no login."
         mode="image"
       />
 
@@ -67,10 +49,10 @@ export default function ImageDownloader() {
         </p>
         <div className="grid md:grid-cols-4 gap-5">
           {[
-            { icon: Maximize, title: 'Original resolution', text: 'Up to 4K when the creator uploaded it that large.' },
-            { icon: FileImage, title: 'JPG, PNG, WebP', text: 'Whatever format Pinterest stores is what you get — lossless.' },
-            { icon: Palette, title: 'True colors', text: 'No sRGB conversion or color profile stripping.' },
-            { icon: ImageIcon, title: 'Print-ready', text: '300 DPI files stay 300 DPI when available in the source.' }
+            { icon: Maximize, title: 'Largest size available', text: 'PinGrab asks for Pinterest\'s "originals" file first, then falls back to 736px.' },
+            { icon: FileImage, title: 'Same format as uploaded', text: 'JPG, PNG or WebP, exactly as Pinterest stores it. No re-compression.' },
+            { icon: Palette, title: 'Size shown up front', text: 'Every image card shows its width × height before you download.' },
+            { icon: ImageIcon, title: 'Idea pins included', text: 'Multi-page idea pins list every page image separately.' }
           ].map((f, i) => (
             <div key={i} className="p-6 rounded-2xl bg-white border hover:border-brand-200 hover:shadow-md transition">
               <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-500 grid place-items-center mb-4">

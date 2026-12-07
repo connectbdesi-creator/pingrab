@@ -4,15 +4,9 @@ import Prose from '@/components/Prose';
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer — PinGrab',
+  title: 'Disclaimer',
   description: 'PinGrab is an independent tool, not affiliated with or endorsed by Pinterest, Inc. Read our full disclaimer.',
-  alternates: {
-    canonical: 'https://pingrab.click/disclaimer',
-    languages: {
-      'x-default': 'https://pingrab.click/disclaimer',
-      en: 'https://pingrab.click/disclaimer'
-    }
-  },
+  alternates: { canonical: 'https://pingrab.click/disclaimer' },
   openGraph: {
     title: 'Disclaimer — PinGrab',
     url: 'https://pingrab.click/disclaimer',
@@ -72,9 +66,9 @@ export default function DisclaimerPage() {
 
         <h2>Advertising disclaimer</h2>
         <p>
-          PinGrab displays third-party advertisements. Appearance of an advertisement on our site does not
-          constitute an endorsement of the advertiser or its products by us. We are not responsible for the
-          content of third-party advertisements.
+          PinGrab does not currently show advertisements. If third-party ads are added in future, their
+          appearance on our site will not be an endorsement of the advertiser or its products, and we will not
+          be responsible for the content of those ads.
         </p>
       </Prose>
     </PageShell>

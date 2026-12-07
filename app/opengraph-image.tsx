@@ -114,7 +114,7 @@ export default async function OGImage() {
             lineHeight: 1.4
           }}
         >
-          Save Pinterest images, videos & GIFs in HD — no login, no watermark, no limits.
+          Save Pinterest videos, images &amp; GIFs. No login, no watermark.
         </div>
 
         <div
@@ -134,7 +134,7 @@ export default async function OGImage() {
               border: '1px solid #e2e8f0'
             }}
           >
-            🎬 Video
+            Video
           </div>
           <div
             style={{
@@ -144,7 +144,7 @@ export default async function OGImage() {
               border: '1px solid #e2e8f0'
             }}
           >
-            🖼 Image
+            Image
           </div>
           <div
             style={{
@@ -154,7 +154,7 @@ export default async function OGImage() {
               border: '1px solid #e2e8f0'
             }}
           >
-            ✨ GIF
+            GIF
           </div>
           <div
             style={{
@@ -164,7 +164,7 @@ export default async function OGImage() {
               border: '1px solid #e2e8f0'
             }}
           >
-            📌 Idea Pin
+            Idea Pin
           </div>
         </div>
 

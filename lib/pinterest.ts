@@ -60,7 +60,9 @@ function collectVideos(videoList: Record<string, any> | undefined): MediaItem[] 
   if (!videoList) return [];
   const out: MediaItem[] = [];
   for (const [key, v] of Object.entries<any>(videoList)) {
-    if (v?.url) {
+    // Skip HLS playlists (.m3u8): they are text manifests, not playable files,
+    // and would download as a broken file. Pinterest also lists direct MP4s.
+    if (v?.url && !/\.m3u8(\?|$)/i.test(v.url)) {
       out.push({
         type: 'video',
         url: v.url,
@@ -68,6 +70,17 @@ function collectVideos(videoList: Record<string, any> | undefined): MediaItem[] 
         height: v.height,
         quality: key
       });
+    }
+  }
+  // Some pins only list an HLS stream. Pinterest serves the same clip as a
+  // direct 720p MP4 at a predictable path, so offer that instead.
+  if (out.length === 0) {
+    for (const v of Object.values<any>(videoList)) {
+      const m = typeof v?.url === 'string' && v.url.match(/^(https:\/\/[^/]+\/videos\/[^/]+)\/hls\/(.+)\.m3u8/i);
+      if (m) {
+        out.push({ type: 'video', url: `${m[1]}/720p/${m[2]}.mp4`, quality: '720p' });
+        break;
+      }
     }
   }
   out.sort((a, b) => (b.width || 0) - (a.width || 0));

@@ -5,16 +5,10 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 import { Mail, Shield, FileText, MessageSquare } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Contact PinGrab — Support, Privacy, DMCA & Partnerships',
+  title: 'Contact',
   description:
-    'Get in touch with the PinGrab team. Segmented support, privacy, legal/DMCA and partnership emails. We reply within one business day.',
-  alternates: {
-    canonical: 'https://pingrab.click/contact',
-    languages: {
-      'x-default': 'https://pingrab.click/contact',
-      en: 'https://pingrab.click/contact'
-    }
-  },
+    'Get in touch with the PinGrab team. Segmented support, privacy, legal/DMCA and partnership emails. One inbox for everything: hello@pingrab.click',
+  alternates: { canonical: 'https://pingrab.click/contact' },
   openGraph: {
     title: 'Contact PinGrab',
     url: 'https://pingrab.click/contact',
@@ -34,17 +28,17 @@ export default function ContactPage() {
       <section className="bg-gradient-to-b from-brand-50 to-white py-10 md:py-16">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Contact us</h1>
-          <p className="mt-3 text-slate-600">We reply within one business day.</p>
+          <p className="mt-3 text-slate-600">One inbox for everything: hello@pingrab.click</p>
         </div>
       </section>
 
       <section className="max-w-4xl mx-auto px-4 py-10">
         <div className="grid sm:grid-cols-2 gap-5">
           {[
-            { icon: MessageSquare, title: 'General support', email: 'hello@pingrab.click', text: 'Bug reports, feedback, feature requests.' },
-            { icon: Shield, title: 'Privacy enquiries', email: 'privacy@pingrab.click', text: 'Data access, deletion, GDPR/CCPA requests.' },
-            { icon: FileText, title: 'Legal & DMCA', email: 'legal@pingrab.click', text: 'Takedown notices, legal correspondence.' },
-            { icon: Mail, title: 'Partnerships', email: 'partners@pingrab.click', text: 'Advertising, integrations, press.' }
+            { icon: MessageSquare, title: 'Support and feedback', email: 'hello@pingrab.click', text: 'Bug reports, a pin that will not download, feature ideas.' },
+            { icon: Shield, title: 'Privacy requests', email: 'hello@pingrab.click', text: 'Data access or deletion. Put "Privacy" in the subject.' },
+            { icon: FileText, title: 'Copyright and DMCA', email: 'hello@pingrab.click', text: 'Takedown notices. Put "DMCA" in the subject.' },
+            { icon: Mail, title: 'Partnerships and press', email: 'hello@pingrab.click', text: 'Integrations, press and other enquiries.' }
           ].map((c, i) => (
             <a
               key={i}
@@ -63,17 +57,16 @@ export default function ContactPage() {
       </section>
 
       <Prose>
-        <h2>Business information</h2>
+        <h2>Before you write</h2>
         <p>
-          PinGrab is operated as an independent digital product. Mailing correspondence can be sent to{' '}
-          <strong>PinGrab, c/o Registered Agent, Wilmington, DE, USA</strong>.
+          If a pin will not download, check that it is public (open it in a private browser window without
+          logging in) and include the pin link in your email. That lets us reproduce the problem.
         </p>
         <h2>Response times</h2>
         <ul>
-          <li>Support: within 1 business day.</li>
-          <li>Privacy requests: within 30 calendar days (often much sooner).</li>
-          <li>DMCA: within 48 business hours.</li>
-          <li>Partnerships: within 5 business days.</li>
+          <li>Support: usually within 2 business days.</li>
+          <li>Privacy requests: within 30 days.</li>
+          <li>DMCA notices: within 48 hours.</li>
         </ul>
       </Prose>
     </PageShell>

@@ -4,18 +4,12 @@ import Prose from '@/components/Prose';
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 
 export const metadata: Metadata = {
-  title: 'About PinGrab — The Story Behind Our Free Pinterest Downloader',
+  title: 'About',
   description:
-    'Learn about PinGrab, the team behind the free Pinterest downloader. Our mission, values, and how we build privacy-friendly tools for creators.',
-  alternates: {
-    canonical: 'https://pingrab.click/about',
-    languages: {
-      'x-default': 'https://pingrab.click/about',
-      en: 'https://pingrab.click/about'
-    }
-  },
+    'What PinGrab is, how it works, how it is funded and its relationship with Pinterest.',
+  alternates: { canonical: 'https://pingrab.click/about' },
   openGraph: {
-    title: 'About PinGrab',
+    title: 'About',
     url: 'https://pingrab.click/about',
     images: ['/opengraph-image']
   }
@@ -34,50 +28,38 @@ export default function AboutPage() {
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">About PinGrab</h1>
           <p className="mt-4 text-slate-600 md:text-lg">
-            We build fast, privacy-respecting tools for people who love Pinterest.
+            A free, independent tool for saving public Pinterest pins.
           </p>
         </div>
       </section>
 
       <Prose>
-        <h2>Our story</h2>
+        <h2>What PinGrab is</h2>
         <p>
-          PinGrab started as a weekend side project in 2024. Our founder — a freelance illustrator — kept
-          losing reference images when Pinterest restructured boards or creators deleted pins. Existing
-          Pinterest downloaders worked, but they were slow, ad-heavy, and frequently served compressed
-          720-pixel copies of images that were originally 4K. We wanted one that respected both the user and
-          the source file.
+          PinGrab is a small, independent web tool for saving public Pinterest pins: images, videos, GIFs and
+          idea pins. It launched in 2026. You paste a pin link, PinGrab looks up the files Pinterest already
+          serves for that pin, and you download the largest version available. There is no account, no app to
+          install and no watermark.
         </p>
 
-        <h2>What we believe</h2>
+        <h2>What we care about</h2>
         <ul>
-          <li><strong>Speed is a feature.</strong> A download that takes 15 seconds feels broken in 2026.</li>
-          <li><strong>Original quality, always.</strong> If Pinterest has a 4K version we deliver 4K — not a thumbnail.</li>
-          <li><strong>Privacy by default.</strong> We do not log your URLs, do not retain downloaded files, and do not sell data.</li>
-          <li><strong>Respect creators.</strong> We point every pin back to its original source and encourage users to credit creators.</li>
+          <li><strong>Honest results.</strong> We show the actual size of each file so you know what you are getting. Pinterest sets the maximum quality; we cannot make a file bigger than the one the creator uploaded.</li>
+          <li><strong>Privacy.</strong> No sign-up. We do not store the links you paste or the files you download. We use Google Analytics to count visits, as described in our <a href="/privacy">privacy policy</a>.</li>
+          <li><strong>Respect for creators.</strong> Downloads are for personal use. Credit the creator, and ask before you reuse their work anywhere public.</li>
         </ul>
 
-        <h2>Who we serve</h2>
+        <h2>Our relationship with Pinterest</h2>
         <p>
-          Thousands of designers, educators, marketers, hobbyists and researchers use PinGrab each month.
-          Our biggest audience is creative professionals who archive visual inspiration, followed closely by
-          students compiling reference for projects. We also work with small content studios who license
-          Pinterest content from creators and need a reliable way to pull down source files.
+          PinGrab is not affiliated with or endorsed by Pinterest, Inc. It only works with pins that anyone can
+          view without logging in, and it never bypasses logins or private boards. Rights holders can ask us to
+          block specific content through our <a href="/dmca">DMCA page</a>.
         </p>
 
-        <h2>Our commitment to Pinterest</h2>
+        <h2>How PinGrab is funded</h2>
         <p>
-          PinGrab is an independent tool, not affiliated with or endorsed by Pinterest, Inc. We only process
-          content that is already publicly accessible on Pinterest, and we never circumvent authentication or
-          paywalls. If you are a rights holder and wish to have specific content excluded, please{' '}
-          <a href="/contact">contact us</a> and we will respond within 48 hours.
-        </p>
-
-        <h2>How we make money</h2>
-        <p>
-          PinGrab is free to use. Our running costs are covered by discreet display advertising on non-download
-          pages. We do not sell user data, we do not run affiliate tracking on the pins themselves, and we
-          will never introduce a paid tier for basic downloads.
+          PinGrab is free and currently shows no ads. If we add advertising later, it will be clearly marked and
+          our privacy policy will say so first. Basic downloads will stay free.
         </p>
 
         <h2>Contact</h2>

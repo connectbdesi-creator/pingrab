@@ -4,15 +4,9 @@ import Prose from '@/components/Prose';
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — PinGrab',
+  title: 'Terms of Service',
   description: 'The terms and conditions that govern your use of the PinGrab Pinterest downloader.',
-  alternates: {
-    canonical: 'https://pingrab.click/terms',
-    languages: {
-      'x-default': 'https://pingrab.click/terms',
-      en: 'https://pingrab.click/terms'
-    }
-  },
+  alternates: { canonical: 'https://pingrab.click/terms' },
   openGraph: {
     title: 'Terms of Service — PinGrab',
     url: 'https://pingrab.click/terms',
@@ -91,7 +85,7 @@ export default function TermsPage() {
         <h2>7. DMCA and takedown</h2>
         <p>
           If you are a rights holder and believe content is being downloaded through the Service in a way
-          that infringes your rights, send a DMCA notice to <a href="mailto:dmca@pingrab.click">dmca@pingrab.click</a>
+          that infringes your rights, send a DMCA notice to <a href="mailto:hello@pingrab.click">hello@pingrab.click</a>
           with the infringing Pinterest URL and proof of ownership. We will investigate within 48 hours.
         </p>
 
@@ -116,7 +110,7 @@ export default function TermsPage() {
 
         <h2>11. Contact</h2>
         <p>
-          Questions about these Terms: <a href="mailto:legal@pingrab.click">legal@pingrab.click</a>
+          Questions about these Terms: <a href="mailto:hello@pingrab.click">hello@pingrab.click</a>
         </p>
       </Prose>
     </PageShell>
