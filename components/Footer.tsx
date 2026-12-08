@@ -15,7 +15,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h4 className="font-semibold mb-3">Downloaders</h4>
+          <h2 className="font-semibold mb-3">Downloaders</h2>
           <ul className="space-y-2 text-slate-600">
             <li><Link href="/video-downloader" className="hover:text-brand-600">Video Downloader</Link></li>
             <li><Link href="/image-downloader" className="hover:text-brand-600">Image Downloader</Link></li>
@@ -25,7 +25,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold mb-3">Guides</h4>
+          <h2 className="font-semibold mb-3">Guides</h2>
           <ul className="space-y-2 text-slate-600">
             <li><Link href="/how-to-download-pinterest-videos-on-iphone" className="hover:text-brand-600">On iPhone</Link></li>
             <li><Link href="/how-to-download-pinterest-videos-on-android" className="hover:text-brand-600">On Android</Link></li>
@@ -35,7 +35,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold mb-3">Company</h4>
+          <h2 className="font-semibold mb-3">Company</h2>
           <ul className="space-y-2 text-slate-600">
             <li><Link href="/about" className="hover:text-brand-600">About Us</Link></li>
             <li><Link href="/contact" className="hover:text-brand-600">Contact</Link></li>

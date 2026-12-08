@@ -155,6 +155,7 @@ export default function Downloader({ mode = 'all' }: { mode?: DownloaderMode }) 
             <button
               type="button"
               onClick={pasteFromClipboard}
+              aria-label="Paste link from clipboard"
               className="text-slate-500 hover:text-brand-500 text-xs md:text-sm flex items-center gap-1 shrink-0"
             >
               <Clipboard size={14} /> <span className="hidden sm:inline">Paste</span>
