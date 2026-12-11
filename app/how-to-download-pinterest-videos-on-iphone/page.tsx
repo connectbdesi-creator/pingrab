@@ -5,12 +5,14 @@ const PATH = '/how-to-download-pinterest-videos-on-iphone';
 const TITLE = 'How to Download Pinterest Videos on iPhone';
 const ANSWER =
   'To download a Pinterest video on iPhone, tap Share on the pin and choose Copy link, open pingrab.click in Safari, paste the link and tap Download. Safari saves the MP4 to the Files app. Open it there, tap Share and choose Save Video to put it in Photos. No app or login needed.';
+const DESCRIPTION =
+  'Download Pinterest videos on iPhone: copy the pin link, paste it into PinGrab in Safari, then save the MP4 from Files to Photos. No app or login needed.';
 
 export const metadata: Metadata = {
   title: 'How to Download Pinterest Videos on iPhone (Save to Photos)',
-  description: ANSWER,
+  description: DESCRIPTION,
   alternates: { canonical: `https://pingrab.click${PATH}` },
-  openGraph: { title: TITLE, description: ANSWER, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
 };
 
 export default function Page() {

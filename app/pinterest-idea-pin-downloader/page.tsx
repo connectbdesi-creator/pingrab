@@ -10,7 +10,7 @@ const URL = 'https://pingrab.click/pinterest-idea-pin-downloader';
 export const metadata: Metadata = {
   title: 'Pinterest Idea Pin Downloader: Save Every Page, Free',
   description:
-    'Download Pinterest idea pins (formerly story pins). Paste the pin link and PinGrab lists every page as a separate video or image you can save. Free, no login, no watermark.',
+    'Download Pinterest idea pins (formerly story pins). Paste the link and PinGrab lists every page as a video or image to save. Free, no login.',
   alternates: { canonical: URL },
   openGraph: {
     title: 'Pinterest Idea Pin Downloader',

@@ -8,7 +8,7 @@ import { Chrome, Download, MousePointerClick, Keyboard, Eye } from 'lucide-react
 export const metadata: Metadata = {
   title: 'Pinterest Downloader Chrome Extension (Free)',
   description:
-    'Free PinGrab browser extension for Chrome, Edge and Brave. Adds a download button to every Pinterest pin so you can save images, videos and GIFs without copying links.',
+    'Free PinGrab extension for Chrome, Edge and Brave. Adds a download button to every Pinterest pin to save images, videos and GIFs without copying links.',
   alternates: { canonical: 'https://pingrab.click/chrome-extension' },
   openGraph: {
     title: 'PinGrab Pinterest Downloader Extension',

@@ -9,19 +9,19 @@ import { Image as ImageIcon, Maximize, FileImage, Palette } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Pinterest Image Downloader: Full-Size Photos, Free',
   description:
-    'Free Pinterest image downloader online. Save any Pinterest photo in original HD resolution as JPG, PNG or WebP — no cropping, no compression, no watermark, no login required.',
+    'Free Pinterest image downloader. Paste a pin link and save the photo with no watermark, no cropping and no login. Works on iPhone, Android and PC.',
   alternates: { canonical: 'https://pingrab.click/image-downloader' },
   openGraph: {
     title: 'Pinterest Image Downloader — Free Online HD No Watermark',
     description:
-      'Free online Pinterest image download in original HD. No login, no watermark, works everywhere.',
+      'Free online Pinterest image download. No login, no watermark, works everywhere.',
     url: 'https://pingrab.click/image-downloader',
     images: ['/opengraph-image']
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Pinterest Image Downloader — Free Online HD',
-    description: 'Free Pinterest image download in original quality.',
+    description: 'Free Pinterest image download, no watermark.',
     images: ['/opengraph-image']
   }
 };

@@ -5,12 +5,14 @@ const PATH = '/pinterest-download-not-working';
 const TITLE = 'Pinterest Download Not Working? 8 Fixes';
 const ANSWER =
   'Most failed Pinterest downloads come from one of four things: the link is for a board or profile instead of a single pin, the pin is private or deleted, you are using an in-app browser that blocks downloads, or the pin has no video file. Copy the link of one public pin, open pingrab.click in Safari or Chrome, and try again.';
+const DESCRIPTION =
+  'Pinterest download not working? It is usually a board link, a private or deleted pin, an in-app browser or a pin with no video. 8 fixes that work.';
 
 export const metadata: Metadata = {
   title: 'Pinterest Video or Image Download Not Working? 8 Fixes',
-  description: ANSWER,
+  description: DESCRIPTION,
   alternates: { canonical: `https://pingrab.click${PATH}` },
-  openGraph: { title: TITLE, description: ANSWER, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
 };
 
 export default function Page() {

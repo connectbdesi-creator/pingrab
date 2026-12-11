@@ -5,12 +5,14 @@ const PATH = '/how-to-download-pinterest-videos-on-android';
 const TITLE = 'How to Download Pinterest Videos on Android';
 const ANSWER =
   'To download a Pinterest video on Android, tap Share on the pin and choose Copy link, open pingrab.click in Chrome, paste the link and tap Download, then tap the MP4 button. The video saves to your Downloads folder and shows up in Google Photos or your Gallery app. No app or login needed.';
+const DESCRIPTION =
+  'Download Pinterest videos on Android: copy the pin link, paste it into PinGrab in Chrome and tap MP4. It saves to Downloads and Gallery. No app needed.';
 
 export const metadata: Metadata = {
   title: 'How to Download Pinterest Videos on Android (Free, No App)',
-  description: ANSWER,
+  description: DESCRIPTION,
   alternates: { canonical: `https://pingrab.click${PATH}` },
-  openGraph: { title: TITLE, description: ANSWER, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
 };
 
 export default function Page() {

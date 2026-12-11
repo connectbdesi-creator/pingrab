@@ -5,12 +5,14 @@ const PATH = '/is-it-legal-to-download-from-pinterest';
 const TITLE = 'Is It Legal to Download Videos and Images from Pinterest?';
 const ANSWER =
   'Saving a public Pinterest pin for your own personal reference is generally low risk, but the image or video still belongs to its creator. Reposting it, using it in ads or products, or claiming it as your own needs the creator\'s permission. Pinterest\'s own terms also limit downloading outside its features. This page is general information, not legal advice.';
+const DESCRIPTION =
+  'Saving a public pin for personal use is generally low risk; reposting or commercial use needs the creator\'s permission. What Pinterest\'s terms say.';
 
 export const metadata: Metadata = {
   title: 'Is It Legal to Download from Pinterest? Personal vs Commercial Use',
-  description: ANSWER,
+  description: DESCRIPTION,
   alternates: { canonical: `https://pingrab.click${PATH}` },
-  openGraph: { title: TITLE, description: ANSWER, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
 };
 
 export default function Page() {
