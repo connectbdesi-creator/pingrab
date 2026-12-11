@@ -9,7 +9,7 @@ import { Monitor, Smartphone, Film, CheckCircle2 } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Pinterest Video Downloader: Save MP4 with Sound, Free',
   description:
-    'Free Pinterest video downloader online. Convert any Pinterest video to MP4 in HD — idea pins, story pins, reels supported. No login, no watermark, no app install needed.',
+    'Free Pinterest video downloader. Save any public Pinterest video as an MP4 with sound, idea pins included. No login, no watermark, no app to install.',
   alternates: { canonical: 'https://pingrab.click/video-downloader' },
   openGraph: {
     title: 'Pinterest Video Downloader — Free, MP4 HD, No Watermark',

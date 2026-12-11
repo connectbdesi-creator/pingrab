@@ -45,7 +45,8 @@ export default function robots(): MetadataRoute.Robots {
       })),
       ...aiBots.map((ua) => ({
         userAgent: ua,
-        allow: '/'
+        allow: '/',
+        disallow: ['/api/']
       }))
     ],
     sitemap: 'https://pingrab.click/sitemap.xml',

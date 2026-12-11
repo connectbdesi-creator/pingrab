@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: '%s | PinGrab'
   },
   description:
-    'Free Pinterest downloader online. Save Pinterest images, videos, GIFs and story pins in HD — no login, no watermark, no limits. Works on iPhone, Android & desktop.',
+    'Free Pinterest downloader online. Save Pinterest images, videos, GIFs and idea pins with no login and no watermark. Works on iPhone, Android and desktop.',
   authors: [{ name: 'PinGrab' }],
   openGraph: {
     type: 'website',

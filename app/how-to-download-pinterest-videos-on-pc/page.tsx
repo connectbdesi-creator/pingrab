@@ -5,12 +5,14 @@ const PATH = '/how-to-download-pinterest-videos-on-pc';
 const TITLE = 'How to Download Pinterest Videos on PC and Mac';
 const ANSWER =
   'To download a Pinterest video on a Windows PC or Mac, open the pin on pinterest.com, copy the link from the address bar, paste it into pingrab.click and click Download, then click the MP4 button. The file saves to your Downloads folder. It works in Chrome, Edge, Safari and Firefox with no software to install.';
+const DESCRIPTION =
+  'Download Pinterest videos on Windows or Mac: copy the pin URL, paste it into PinGrab and click MP4. Works in Chrome, Edge, Safari and Firefox, no software.';
 
 export const metadata: Metadata = {
   title: 'How to Download Pinterest Videos on PC and Mac',
-  description: ANSWER,
+  description: DESCRIPTION,
   alternates: { canonical: `https://pingrab.click${PATH}` },
-  openGraph: { title: TITLE, description: ANSWER, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `https://pingrab.click${PATH}`, images: ['/opengraph-image'] }
 };
 
 export default function Page() {

@@ -9,7 +9,7 @@ import { Repeat, Zap, MessageCircle, Layers } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Pinterest GIF Downloader: Save GIFs and Loops, Free',
   description:
-    'Free Pinterest GIF downloader online. Save animated GIFs from any Pinterest pin with the loop, frame rate and transparency intact. No login, no watermark, no app.',
+    'Free Pinterest GIF downloader. Save animated GIFs from any public pin with the loop and frame rate intact. No login, no watermark, no app.',
   alternates: { canonical: 'https://pingrab.click/gif-downloader' },
   openGraph: {
     title: 'Pinterest GIF Downloader — Free Online No Watermark',
