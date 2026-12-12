@@ -186,17 +186,58 @@ function findPin(obj: any): any {
   return null;
 }
 
+// The widget API never returns an 'orig' size, so pickBestImage tops out at 736x/564x.
+// Pinterest keeps the uploaded file at the same path under /originals/ (pin 454933999867625815:
+// 564x317 offered, 1280x720 at /originals/). Ask for it first; keep the sized URL if it isn't there.
+// The original's extension can differ from the sized copy's, so try jpg, png and webp.
+const SIZED_IMG = /^(https:\/\/i\.pinimg\.com\/)\d+x(\/.+)\.(jpe?g|png|webp)$/i;
+
+async function exists(url: string): Promise<boolean> {
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      headers: { 'User-Agent': UA, Range: 'bytes=0-0' },
+      signal: AbortSignal.timeout(3000)
+    });
+    res.body?.cancel().catch(() => {});
+    return res.ok; // 200 or 206
+  } catch {
+    return false;
+  }
+}
+
+export async function upgradeToOriginal(item: MediaItem): Promise<MediaItem> {
+  if (item.type !== 'image') return item;
+  const m = item.url.match(SIZED_IMG);
+  if (!m) return item;
+  const own = m[3].toLowerCase();
+  const exts = [own, ...['jpg', 'png', 'webp'].filter((e) => e !== own && !(own === 'jpeg' && e === 'jpg'))];
+  for (const ext of exts) {
+    const url = `${m[1]}originals${m[2]}.${ext}`;
+    if (await exists(url)) {
+      // Real dimensions are unknown until the file loads, so label it instead of showing the 736x size.
+      return { type: 'image', url, quality: 'original' };
+    }
+  }
+  return item;
+}
+
+async function withOriginals(result: PinResult): Promise<PinResult> {
+  const media = await Promise.all(result.media.map(upgradeToOriginal));
+  return { ...result, media };
+}
+
 export async function fetchPin(rawUrl: string): Promise<PinResult> {
   const url = await resolveShortUrl(rawUrl.trim());
   const pinId = extractPinId(url);
 
   if (pinId) {
     const widgetResult = await fetchViaWidgetApi(pinId, url);
-    if (widgetResult && widgetResult.media.length) return widgetResult;
+    if (widgetResult && widgetResult.media.length) return withOriginals(widgetResult);
   }
 
   const htmlResult = await fetchViaHtml(url);
-  if (htmlResult && htmlResult.media.length) return htmlResult;
+  if (htmlResult && htmlResult.media.length) return withOriginals(htmlResult);
 
   throw new Error('Could not extract media from this Pinterest URL');
 }
