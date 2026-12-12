@@ -20,6 +20,7 @@ type MediaItem = {
   width?: number;
   height?: number;
   quality?: string;
+  preview?: string;
 };
 
 type PinResult = {
@@ -285,7 +286,7 @@ function ImageCard({ m, href, label, onClick }: { m: MediaItem; href: string; la
     <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 group">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={m.url}
+        src={m.preview || m.url}
         alt=""
         loading="lazy"
         className="w-full h-48 object-cover group-hover:scale-[1.02] transition-transform"
