@@ -4,6 +4,8 @@ export type MediaItem = {
   width?: number;
   height?: number;
   quality?: string;
+  // Smaller copy for the result card when url is the full-size original.
+  preview?: string;
 };
 
 export type PinResult = {
@@ -192,12 +194,16 @@ function findPin(obj: any): any {
 // The original's extension can differ from the sized copy's, so try jpg, png and webp.
 const SIZED_IMG = /^(https:\/\/i\.pinimg\.com\/)\d+x(\/.+)\.(jpe?g|png|webp)$/i;
 
-async function exists(url: string): Promise<boolean> {
+// One budget for all probes of an image: they run in parallel and share one 3 s timeout,
+// so a missing original costs at most ~3 s instead of up to 3 sequential 3 s probes.
+const PROBE_BUDGET_MS = 3000;
+
+async function exists(url: string, signal: AbortSignal): Promise<boolean> {
   try {
     const res = await fetch(url, {
       method: 'GET',
       headers: { 'User-Agent': UA, Range: 'bytes=0-0' },
-      signal: AbortSignal.timeout(3000)
+      signal
     });
     res.body?.cancel().catch(() => {});
     return res.ok; // 200 or 206
@@ -212,14 +218,14 @@ export async function upgradeToOriginal(item: MediaItem): Promise<MediaItem> {
   if (!m) return item;
   const own = m[3].toLowerCase();
   const exts = [own, ...['jpg', 'png', 'webp'].filter((e) => e !== own && !(own === 'jpeg' && e === 'jpg'))];
-  for (const ext of exts) {
-    const url = `${m[1]}originals${m[2]}.${ext}`;
-    if (await exists(url)) {
-      // Real dimensions are unknown until the file loads, so label it instead of showing the 736x size.
-      return { type: 'image', url, quality: 'original' };
-    }
-  }
-  return item;
+  const urls = exts.map((ext) => `${m[1]}originals${m[2]}.${ext}`);
+  const signal = AbortSignal.timeout(PROBE_BUDGET_MS);
+  const found = await Promise.all(urls.map((u) => exists(u, signal)));
+  const hit = urls.find((_, i) => found[i]); // keep the preference order: own extension first
+  if (!hit) return item;
+  // Real dimensions are unknown until the file loads, so label it instead of showing the 736x size.
+  // The sized copy stays as the card preview so the result loads fast on mobile.
+  return { type: 'image', url: hit, quality: 'original', preview: item.url };
 }
 
 async function withOriginals(result: PinResult): Promise<PinResult> {
