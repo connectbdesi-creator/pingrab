@@ -23,9 +23,9 @@ export default function HomePage() {
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { href: '/video-downloader', icon: Video, title: 'Video Downloader', text: 'Save Pinterest videos as MP4 in HD.' },
-            { href: '/image-downloader', icon: ImageIcon, title: 'Image Downloader', text: 'Download Pinterest photos in original size.' },
-            { href: '/gif-downloader', icon: Film, title: 'GIF Downloader', text: 'Grab animated GIFs keeping the loop intact.' },
+            { href: '/video-downloader', icon: Video, title: 'Pinterest Video Downloader', text: 'Save Pinterest videos as MP4 in HD.' },
+            { href: '/image-downloader', icon: ImageIcon, title: 'Pinterest Image Downloader', text: 'Download Pinterest photos in original size.' },
+            { href: '/gif-downloader', icon: Film, title: 'Pinterest GIF Downloader', text: 'Grab animated GIFs keeping the loop intact.' },
             { href: '/chrome-extension', icon: Chrome, title: 'Chrome Extension', text: 'One-click downloads inside Pinterest.' }
           ].map((c, i) => (
             <Link
