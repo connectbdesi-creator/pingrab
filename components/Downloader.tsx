@@ -174,8 +174,15 @@ export default function Downloader({ mode = 'all' }: { mode?: DownloaderMode }) 
       </form>
 
       {error && (
-        <div className="mt-4 p-4 rounded-xl bg-red-50 text-red-700 border border-red-200 flex items-center gap-2">
-          <AlertCircle size={18} /> {error}
+        <div className="mt-4 p-4 rounded-xl bg-red-50 text-red-700 border border-red-200 flex items-start gap-2">
+          <AlertCircle size={18} className="shrink-0 mt-0.5" />
+          <span>
+            {error.replace(/\.$/, '')}. Check that the link is one public pin (not a board, profile or deleted pin), or see{' '}
+            <a href="/pinterest-download-not-working" className="underline font-medium">
+              why a Pinterest download fails
+            </a>
+            .
+          </span>
         </div>
       )}
 
