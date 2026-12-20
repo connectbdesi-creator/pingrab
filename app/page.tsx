@@ -116,6 +116,7 @@ export default function HomePage() {
       <FAQ
         items={[
           { q: 'Is PinGrab completely free?', a: 'Yes. Every download is free, with no sign-up and no daily limit.' },
+          { q: 'Is there a PinGrab app?', a: 'PinGrab has no app of its own in the App Store or Google Play, and you do not need one. Open pingrab.click in Safari, Chrome or any phone browser, paste the pin link and tap Download. On a computer you can also add the PinGrab Chrome extension.' },
           { q: 'What Pinterest URLs does it accept?', a: 'Any pin URL from pinterest.com, country domains like pinterest.co.uk or in.pinterest.com, and short pin.it share links.' },
           { q: 'How do I download a video from Pinterest?', a: 'Open the pin, tap Share and choose Copy link, paste the link into PinGrab and tap Download, then tap the MP4 button. It works in any browser on iPhone, Android and desktop.' },
           { q: 'Why does my downloaded Pinterest video have no sound?', a: 'If the pin plays silently in a web browser, the source file has no audio. Some pins use music that Pinterest only plays inside its app, and that audio is not part of the file.' },

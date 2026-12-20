@@ -7,7 +7,7 @@ const BASE = 'https://pingrab.click';
 // stamps the build time and makes every page look freshly edited on each deploy
 // (Google learns to ignore lastmod when it cries wolf).
 const PAGES: { path: string; lastmod: string; priority: number }[] = [
-  { path: '', lastmod: '2026-12-14', priority: 1 },
+  { path: '', lastmod: '2026-12-20', priority: 1 },
   { path: '/video-downloader', lastmod: '2026-12-07', priority: 0.8 },
   { path: '/image-downloader', lastmod: '2026-12-07', priority: 0.8 },
   { path: '/gif-downloader', lastmod: '2026-12-07', priority: 0.8 },
