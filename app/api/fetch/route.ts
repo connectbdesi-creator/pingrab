@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { fetchPin } from '@/lib/pinterest';
+import { fetchPin, findPinterestUrl } from '@/lib/pinterest';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
     if (!url || typeof url !== 'string') {
       return NextResponse.json({ error: 'Missing url' }, { status: 400 });
     }
-    if (!/pinterest\.com|pin\.it/i.test(url)) {
+    if (!findPinterestUrl(url)) {
       return NextResponse.json({ error: 'Not a Pinterest URL' }, { status: 400 });
     }
     const result = await fetchPin(url);
