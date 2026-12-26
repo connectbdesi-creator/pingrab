@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isPinterestMediaUrl } from '@/lib/pinterest';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,7 +11,7 @@ export async function GET(req: NextRequest) {
   const url = req.nextUrl.searchParams.get('url');
   const filename = req.nextUrl.searchParams.get('filename') || 'pinterest-download';
   if (!url) return NextResponse.json({ error: 'Missing url' }, { status: 400 });
-  if (!/^https:\/\/.+\.(pinimg|pinterest)\.com\//.test(url)) {
+  if (!isPinterestMediaUrl(url)) {
     return NextResponse.json({ error: 'Invalid host' }, { status: 400 });
   }
 

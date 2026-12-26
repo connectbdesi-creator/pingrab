@@ -21,6 +21,41 @@ export type PinResult = {
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
+// Pinterest's own hosts only. A plain text match ("contains pinterest.com") would let anyone
+// use our server to fetch any address, so every user-supplied URL is parsed and its host checked.
+const PINTEREST_HOST =
+  /^(?:[a-z0-9-]+\.)*pinterest\.(?:com|com\.au|com\.mx|co\.uk|co\.kr|co\.nz|ca|de|fr|es|it|pt|at|ch|dk|ie|se|nz|jp|cl|ph)$/;
+
+function hostOf(url: string): string | null {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.hostname.toLowerCase() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function isPinterestUrl(url: string): boolean {
+  const host = hostOf(url);
+  return !!host && (host === 'pin.it' || PINTEREST_HOST.test(host));
+}
+
+// Files the download route may stream.
+export function isPinterestMediaUrl(url: string): boolean {
+  const host = hostOf(url);
+  return !!host && url.startsWith('https://') && /(?:^|\.)(?:pinimg|pinterest)\.com$/.test(host);
+}
+
+// Finds the Pinterest link in what the user pasted: a full link, one without https://,
+// or a link inside shared text ("Look at this https://pin.it/abc").
+export function findPinterestUrl(text: string): string | null {
+  const m = text.match(/(?<![\w-])(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:pinterest\.[a-z.]+|pin\.it)\/[^\s"'<>]*/i);
+  if (!m) return null;
+  const link = m[0].replace(/[).,!;]+$/, '');
+  const url = /^https?:\/\//i.test(link) ? link : `https://${link}`;
+  return isPinterestUrl(url) ? url : null;
+}
+
 async function resolveShortUrl(url: string): Promise<string> {
   if (!/pin\.it|pinterest\.com\/amp/i.test(url)) return url;
   try {
@@ -234,7 +269,9 @@ async function withOriginals(result: PinResult): Promise<PinResult> {
 }
 
 export async function fetchPin(rawUrl: string): Promise<PinResult> {
-  const url = await resolveShortUrl(rawUrl.trim());
+  const link = findPinterestUrl(rawUrl);
+  if (!link) throw new Error('Not a Pinterest URL');
+  const url = await resolveShortUrl(link);
   const pinId = extractPinId(url);
 
   if (pinId) {
@@ -242,7 +279,7 @@ export async function fetchPin(rawUrl: string): Promise<PinResult> {
     if (widgetResult && widgetResult.media.length) return withOriginals(widgetResult);
   }
 
-  const htmlResult = await fetchViaHtml(url);
+  const htmlResult = isPinterestUrl(url) ? await fetchViaHtml(url) : null;
   if (htmlResult && htmlResult.media.length) return withOriginals(htmlResult);
 
   throw new Error('Could not extract media from this Pinterest URL');
