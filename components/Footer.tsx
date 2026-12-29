@@ -17,32 +17,32 @@ export default function Footer() {
         <div>
           <h2 className="font-semibold mb-3">Downloaders</h2>
           <ul className="space-y-2 text-slate-600">
-            <li><Link href="/video-downloader" className="hover:text-brand-600">Video Downloader</Link></li>
-            <li><Link href="/image-downloader" className="hover:text-brand-600">Image Downloader</Link></li>
-            <li><Link href="/gif-downloader" className="hover:text-brand-600">GIF Downloader</Link></li>
-            <li><Link href="/pinterest-idea-pin-downloader" className="hover:text-brand-600">Idea Pin Downloader</Link></li>
-            <li><Link href="/chrome-extension" className="hover:text-brand-600">Chrome Extension</Link></li>
+            <li><Link prefetch={false} href="/video-downloader" className="hover:text-brand-600">Video Downloader</Link></li>
+            <li><Link prefetch={false} href="/image-downloader" className="hover:text-brand-600">Image Downloader</Link></li>
+            <li><Link prefetch={false} href="/gif-downloader" className="hover:text-brand-600">GIF Downloader</Link></li>
+            <li><Link prefetch={false} href="/pinterest-idea-pin-downloader" className="hover:text-brand-600">Idea Pin Downloader</Link></li>
+            <li><Link prefetch={false} href="/chrome-extension" className="hover:text-brand-600">Chrome Extension</Link></li>
           </ul>
         </div>
         <div>
           <h2 className="font-semibold mb-3">Guides</h2>
           <ul className="space-y-2 text-slate-600">
-            <li><Link href="/how-to-download-pinterest-videos-on-iphone" className="hover:text-brand-600">On iPhone</Link></li>
-            <li><Link href="/how-to-download-pinterest-videos-on-android" className="hover:text-brand-600">On Android</Link></li>
-            <li><Link href="/how-to-download-pinterest-videos-on-pc" className="hover:text-brand-600">On PC and Mac</Link></li>
-            <li><Link href="/pinterest-download-not-working" className="hover:text-brand-600">Download not working?</Link></li>
-            <li><Link href="/is-it-legal-to-download-from-pinterest" className="hover:text-brand-600">Is it legal?</Link></li>
+            <li><Link prefetch={false} href="/how-to-download-pinterest-videos-on-iphone" className="hover:text-brand-600">On iPhone</Link></li>
+            <li><Link prefetch={false} href="/how-to-download-pinterest-videos-on-android" className="hover:text-brand-600">On Android</Link></li>
+            <li><Link prefetch={false} href="/how-to-download-pinterest-videos-on-pc" className="hover:text-brand-600">On PC and Mac</Link></li>
+            <li><Link prefetch={false} href="/pinterest-download-not-working" className="hover:text-brand-600">Download not working?</Link></li>
+            <li><Link prefetch={false} href="/is-it-legal-to-download-from-pinterest" className="hover:text-brand-600">Is it legal?</Link></li>
           </ul>
         </div>
         <div>
           <h2 className="font-semibold mb-3">Company</h2>
           <ul className="space-y-2 text-slate-600">
-            <li><Link href="/about" className="hover:text-brand-600">About Us</Link></li>
-            <li><Link href="/contact" className="hover:text-brand-600">Contact</Link></li>
-            <li><Link href="/privacy" className="hover:text-brand-600">Privacy Policy</Link></li>
-            <li><Link href="/terms" className="hover:text-brand-600">Terms of Service</Link></li>
-            <li><Link href="/dmca" className="hover:text-brand-600">DMCA</Link></li>
-            <li><Link href="/disclaimer" className="hover:text-brand-600">Disclaimer</Link></li>
+            <li><Link prefetch={false} href="/about" className="hover:text-brand-600">About Us</Link></li>
+            <li><Link prefetch={false} href="/contact" className="hover:text-brand-600">Contact</Link></li>
+            <li><Link prefetch={false} href="/privacy" className="hover:text-brand-600">Privacy Policy</Link></li>
+            <li><Link prefetch={false} href="/terms" className="hover:text-brand-600">Terms of Service</Link></li>
+            <li><Link prefetch={false} href="/dmca" className="hover:text-brand-600">DMCA</Link></li>
+            <li><Link prefetch={false} href="/disclaimer" className="hover:text-brand-600">Disclaimer</Link></li>
             <li><CookieSettingsLink /></li>
           </ul>
         </div>

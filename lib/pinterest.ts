@@ -93,6 +93,16 @@ function pickBestImage(images: Record<string, any>): MediaItem | null {
   return null;
 }
 
+// Pinterest reports the size of the upload, but its V_720P file is scaled down to 720 px on the
+// short side (a pin listed as 1080x1920 downloads as 720x1280). Show the size people really get.
+function fileSize(key: string, width?: number, height?: number): { width?: number; height?: number } {
+  if (key !== 'V_720P' || !width || !height) return { width, height };
+  const short = Math.min(width, height);
+  if (short <= 720) return { width, height };
+  const even = (n: number) => Math.round((n * 720) / short / 2) * 2;
+  return { width: even(width), height: even(height) };
+}
+
 function collectVideos(videoList: Record<string, any> | undefined): MediaItem[] {
   if (!videoList) return [];
   const out: MediaItem[] = [];
@@ -100,13 +110,7 @@ function collectVideos(videoList: Record<string, any> | undefined): MediaItem[] 
     // Skip HLS playlists (.m3u8): they are text manifests, not playable files,
     // and would download as a broken file. Pinterest also lists direct MP4s.
     if (v?.url && !/\.m3u8(\?|$)/i.test(v.url)) {
-      out.push({
-        type: 'video',
-        url: v.url,
-        width: v.width,
-        height: v.height,
-        quality: key
-      });
+      out.push({ type: 'video', url: v.url, ...fileSize(key, v.width, v.height), quality: key });
     }
   }
   // Some pins only list an HLS stream. Pinterest serves the same clip as a
@@ -171,6 +175,38 @@ async function fetchViaWidgetApi(pinId: string, sourceUrl: string): Promise<PinR
   return parsePinData(pin, sourceUrl);
 }
 
+// The widget API silently leaves out some public pins. Their page still describes the pin's own
+// media in its JSON-LD: a VideoObject with a direct MP4 and a SocialMediaPosting with the image.
+export function parseJsonLd(html: string, sourceUrl: string): PinResult | null {
+  let video: any = null;
+  let post: any = null;
+  for (const m of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const d = JSON.parse(m[1]);
+      if (d?.['@type'] === 'VideoObject') video ??= d;
+      if (d?.['@type'] === 'SocialMediaPosting') post ??= d;
+    } catch {}
+  }
+  const media: MediaItem[] = [];
+  const mp4 = video?.contentUrl;
+  if (typeof mp4 === 'string' && isPinterestMediaUrl(mp4) && /\.mp4(\?|$)/i.test(mp4)) {
+    // No size here: the page's width and height can differ from the file's (480 px listed, 240 px real).
+    media.push({ type: 'video', url: mp4, quality: 'MP4' });
+  }
+  const image = post?.image;
+  const hasImage = typeof image === 'string' && isPinterestMediaUrl(image);
+  if (hasImage) media.push({ type: /\.gif$/i.test(image) ? 'gif' : 'image', url: image, quality: 'original' });
+  if (!media.length) return null;
+  return {
+    id: extractPinId(sourceUrl) || '',
+    title: video?.name || post?.headline || undefined,
+    description: video?.description || post?.articleBody || undefined,
+    thumbnail: hasImage ? image : undefined,
+    media,
+    sourceUrl
+  };
+}
+
 async function fetchViaHtml(sourceUrl: string): Promise<PinResult | null> {
   const res = await fetch(sourceUrl, {
     headers: {
@@ -181,6 +217,9 @@ async function fetchViaHtml(sourceUrl: string): Promise<PinResult | null> {
   });
   if (!res.ok) return null;
   const html = await res.text();
+
+  const fromJsonLd = parseJsonLd(html, sourceUrl);
+  if (fromJsonLd) return fromJsonLd;
 
   const patterns = [
     /<script[^>]+id="__PWS_DATA__"[^>]*>([\s\S]*?)<\/script>/,
