@@ -54,14 +54,13 @@ export default function HomePage() {
         <p>
           Pinterest is where millions of creators share mood boards, tutorials, recipes and short videos every
           day — but the platform does not give you a straightforward way to save those pins offline. PinGrab
-          was built to close that gap. Paste any Pinterest link and our extractor pulls the original file
-          straight from Pinterest's CDN, untouched and unwatermarked, so you keep the exact quality the
-          creator uploaded.
+          was built to close that gap. Paste a pin link and PinGrab finds the largest file Pinterest offers
+          and passes it on without re-encoding or a watermark. For images that is usually the original
+          upload. For videos it is usually a 720p MP4, even when the creator uploaded 1080p.
         </p>
         <p>
-          Unlike screen-recording or screenshotting a pin, PinGrab saves the real source file. That means
-          sharp text on infographic images, full-frame-rate video and smoothly looping GIFs. It is the same file Pinterest serves to its own mobile app — just delivered to
-          your device instead of their player.
+          A screenshot or screen recording makes a new, often softer copy. PinGrab saves the file Pinterest
+          itself serves, so text on infographic images stays sharp and GIFs keep their loop.
         </p>
 
         <h2>What makes PinGrab different</h2>
@@ -72,7 +71,7 @@ export default function HomePage() {
           and adds nothing — no transcoding, no re-encoding, no tracking pixels embedded in the file.
         </p>
         <ul>
-          <li><strong>Always original resolution:</strong> we request Pinterest's highest-available tier (orig &gt; 736x &gt; 564x) before falling back.</li>
+          <li><strong>Largest image first:</strong> we ask Pinterest for the original upload and use a smaller copy only when the original is missing.</li>
           <li><strong>Streaming downloads:</strong> large video files begin saving the moment bytes arrive — no multi-minute "processing" wait.</li>
           <li><strong>Zero account friction:</strong> no sign-up, no captcha on normal use, no mailing list.</li>
         </ul>
@@ -115,6 +114,8 @@ export default function HomePage() {
 
       <FAQ
         items={[
+          { q: 'What is PinGrab?', a: 'PinGrab at pingrab.click is a free website that downloads videos, images, GIFs and idea pins from a public Pinterest pin link. It is independent and not affiliated with Pinterest. Apps and other websites with the same or a similar name are separate products.' },
+          { q: 'Is PinGrab safe to use?', a: 'On pingrab.click you do not install anything, create an account or enter your Pinterest password. The links you paste and the files you download are not stored. The site uses Google Analytics to count visits, and visitors in the UK, EU and Switzerland are asked first. This answer covers pingrab.click only, not apps with a similar name.' },
           { q: 'Is PinGrab completely free?', a: 'Yes. Every download is free, with no sign-up and no daily limit.' },
           { q: 'Is there a PinGrab app?', a: 'PinGrab has no app of its own in the App Store or Google Play, and you do not need one. Open pingrab.click in Safari, Chrome or any phone browser, paste the pin link and tap Download. On a computer you can also add the PinGrab Chrome extension.' },
           { q: 'What Pinterest URLs does it accept?', a: 'Any pin URL from pinterest.com, country domains like pinterest.co.uk or in.pinterest.com, and short pin.it share links.' },

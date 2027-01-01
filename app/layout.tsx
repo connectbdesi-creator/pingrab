@@ -82,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         '@id': `${SITE_URL}/#website`,
         url: SITE_URL,
         name: 'PinGrab',
+        alternateName: 'pingrab.click',
         description: 'Free Pinterest downloader for videos, images and GIFs.',
         publisher: { '@id': `${SITE_URL}/#org` },
         inLanguage: 'en'
